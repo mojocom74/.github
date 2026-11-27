@@ -1,0 +1,63 @@
+# Déploiement d'un thème ou plugin WordPress vers o2switch via SSH + rsync.
+#
+# Secrets à créer dans le repo (Settings → Secrets and variables → Actions) :
+#   O2S_HOST      ex. mojoXXXX.o2switch.net
+#   O2S_USER      utilisateur cPanel
+#   O2S_SSH_KEY   clé privée (la clé publique doit être autorisée dans cPanel → Accès SSH)
+#   O2S_PATH      ex. /home/mojoXXXX/www.client.fr/wp-content/themes/mon-theme/
+#
+# ⚠️ o2switch : l'IP du runner GitHub doit être autorisée dans cPanel → "Autorisation SSH",
+# ou passer par un runner auto-hébergé dont l'IP est fixe et whitelistée.
+
+name: Déploiement o2switch
+
+on:
+  push:
+    branches: [ $default-branch ]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      # Décommenter si le projet a une étape de build front
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 20
+      #     cache: npm
+      # - run: npm ci && npm run build
+
+      # Décommenter si le projet utilise Composer
+      # - run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: Configuration SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.O2S_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${{ secrets.O2S_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Rsync vers o2switch
+        run: |
+          rsync -avz --delete \
+            --exclude='.git*' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='src/' \
+            --exclude='*.md' \
+            --exclude='.env*' \
+            --exclude='package*.json' \
+            --exclude='composer.*' \
+            -e "ssh -i ~/.ssh/id_deploy" \
+            ./ "${{ secrets.O2S_USER }}@${{ secrets.O2S_HOST }}:${{ secrets.O2S_PATH }}"
+
+      - name: Nettoyage
+        if: always()
+        run: rm -f ~/.ssh/id_deploy

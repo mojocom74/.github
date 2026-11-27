@@ -1,0 +1,39 @@
+name: Lint PHP WordPress
+
+on:
+  push:
+    branches: [ $default-branch ]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: [ '8.1', '8.3' ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: cs2pr, composer
+
+      - name: Vérification de la syntaxe PHP
+        run: |
+          find . -name "*.php" -not -path "./vendor/*" -not -path "./node_modules/*" -print0 \
+            | xargs -0 -n1 php -l
+
+      - name: Installation de PHPCS + WordPress Coding Standards
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction wp-coding-standards/wpcs:"^3.0" phpcompatibility/phpcompatibility-wp:"*"
+
+      - name: PHPCS
+        run: |
+          ~/.composer/vendor/bin/phpcs . \
+            --standard=WordPress \
+            --extensions=php \
+            --ignore=vendor/*,node_modules/*,build/* \
+            --report=checkstyle -q | cs2pr
+        continue-on-error: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🔒 Signaler une faille de sécurité
+    url: mailto:technique@mojocom.fr
+    about: Merci de ne pas ouvrir d'issue publique pour une faille. Écrivez-nous directement.
+  - name: 💬 Vous êtes client Mojocom ?
+    url: https://www.mojocom.fr
+    about: Contactez-nous par e-mail ou via votre interlocuteur habituel.

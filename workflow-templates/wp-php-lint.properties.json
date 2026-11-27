@@ -1,0 +1,7 @@
+{
+  "name": "Mojocom · Lint PHP WordPress",
+  "description": "Vérifie la syntaxe PHP et les WordPress Coding Standards (PHPCS) sur chaque push et PR.",
+  "iconName": "octicon checklist",
+  "categories": ["PHP", "WordPress"],
+  "filePatterns": ["style.css$", ".*\\.php$"]
+}

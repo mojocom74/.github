@@ -1,0 +1,35 @@
+name: ✨ Évolution
+description: Proposer une nouvelle fonctionnalité ou une amélioration
+title: "[Évolution] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Besoin
+      description: Quel problème cette évolution résout-elle ? Pour qui ?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution envisagée
+      description: Comment imaginez-vous la chose ?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Plugin existant, autre approche…
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priorité
+      options:
+        - Haute
+        - Normale
+        - Basse
+  - type: textarea
+    id: mockup
+    attributes:
+      label: Maquette / références
+      description: Lien Figma, capture, site de référence…

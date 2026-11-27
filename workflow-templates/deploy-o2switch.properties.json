@@ -1,0 +1,6 @@
+{
+  "name": "Mojocom · Déploiement o2switch",
+  "description": "Déploie un thème ou plugin WordPress sur un hébergement o2switch via SSH et rsync à chaque push sur la branche principale.",
+  "iconName": "octicon rocket",
+  "categories": ["Deployment", "WordPress"]
+}

@@ -1,0 +1,59 @@
+name: 📋 Demande client
+description: Saisir une demande reçue d'un client (modification, contenu, réglage)
+title: "[Client] "
+labels: ["demande-client"]
+body:
+  - type: input
+    id: client
+    attributes:
+      label: Client
+      placeholder: Hôtel Les Prodains, Mairie de Morzine…
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Site
+      placeholder: https://www.client.fr
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type de demande
+      options:
+        - Modification de contenu
+        - Modification visuelle
+        - Nouvelle page / section
+        - E-commerce (produits, livraison, paiement)
+        - SEO
+        - E-mail / nom de domaine / DNS
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Demande
+      description: Ce que le client demande, idéalement avec ses mots.
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Échéance souhaitée
+      placeholder: JJ/MM/AAAA
+  - type: dropdown
+    id: billing
+    attributes:
+      label: Facturation
+      options:
+        - Incluse dans le contrat de maintenance
+        - À chiffrer / devis
+        - Geste commercial
+        - À définir avec Charles / Sarah
+  - type: input
+    id: contact
+    attributes:
+      label: Interlocuteur Mojocom
+      placeholder: Sarah, Emilien…
